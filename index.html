@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="pannellum.css"/>
+  <script src="pannellum.js"></script>
+  <style>
+    html, body, #panorama {
+      width: 100%;
+      height: 100vh;
+      margin: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="panorama"></div>
+
+  <script>
+    pannellum.viewer('panorama', {
+      default: {
+        firstScene: 'scene1',
+        sceneFadeDuration: 1000
+      },
+
+      scenes: {
+        scene1: {
+          title: 'Chambre',
+          panorama: 'Panorama01.png',
+          autoLoad: true,
+          hotSpotDebug: true,
+          hotSpots: [
+            {
+              pitch: -6,
+              yaw: 28,
+              type: 'scene',
+              sceneId: 'scene2',
+              text: 'Aller pièce 2'
+            },
+            {
+              pitch: -6,
+              yaw: 60,
+              type: 'scene',
+              sceneId: 'scene3',
+              text: 'Aller salle de bain'
+            }
+          ]
+        },
+
+        scene2: {
+          title: 'Couloir',
+          panorama: 'Panorama02.png',
+          autoLoad: true,
+          hotSpotDebug: true,
+          hotSpots: [
+            {
+              pitch: -6,
+              yaw: -59,
+              type: 'scene',
+              sceneId: 'scene1',
+              text: 'Retour pièce 1'
+            }
+          ]
+        },
+
+        scene3: {
+          title: 'Salle de bain',
+          panorama: 'Panorama03.png',
+          autoLoad: true,
+          hotSpotDebug: true,
+          hotSpots: [
+            {
+              pitch: -6,
+              yaw: -59,
+              type: 'scene',
+              sceneId: 'scene1',
+              text: 'Retour pièce 1'
+            }
+          ]
+        }
+      }
+    });
+  </script>
+</body>
+</html>
